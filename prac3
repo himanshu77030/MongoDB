@@ -1,0 +1,46 @@
+const products = [
+  {
+    name: "T-Shirt",
+    price: 499,
+    category: "Clothing",
+    variants: [
+      { color: "Red", size: "M", stock: 10 },
+      { color: "Blue", size: "L", stock: 5 }
+    ]
+  },
+  {
+    name: "Sneakers",
+    price: 2999,
+    category: "Footwear",
+    variants: [
+      { color: "White", size: 9, stock: 7 },
+      { color: "Black", size: 10, stock: 3 }
+    ]
+  },
+  {
+    name: "Laptop",
+    price: 55000,
+    category: "Electronics",
+    variants: [
+      { color: "Silver", size: "15-inch", stock: 4 },
+      { color: "Gray", size: "13-inch", stock: 2 }
+    ]
+  }
+];
+
+products.forEach(product => {
+  if (!db.products.findOne({ name: product.name })) {
+    db.products.insertOne(product);
+  }
+});
+
+db.products.find();
+
+db.products.find({ category: "Clothing" });
+
+db.products.find({}, { _id: 0, name: 1, variants: 1 });
+
+db.products.find(
+  { name: "T-Shirt" },
+  { _id: 0, "variants.color": 1 }
+);
