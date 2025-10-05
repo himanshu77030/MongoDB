@@ -1,0 +1,27 @@
+const books = [
+  {_id: "B1001", title: "The Alchemist", author: "Paulo Coelho", genre: "Fiction", available_copies: 5},
+  {_id: "B1002", title: "1984", author: "George Orwell", genre: "Classic", available_copies: 3},
+  {_id: "B1003", title: "To Kill a Mockingbird", author: "Harper Lee", genre: "Classic", available_copies: 7},
+  {_id: "B1004", title: "Pride and Prejudice", author: "Jane Austen", genre: "Romance", available_copies: 4}
+];
+
+books.forEach(book => {
+  if (!db.books.findOne({ _id: book._id })) {
+    db.books.insertOne(book);
+  }
+});
+
+// Retrieve all books
+db.books.find();
+
+// Retrieve books by George Orwell
+db.books.find({ author: "George Orwell" });
+
+// Update "The Alchemist" copies to 10
+db.books.updateOne(
+  { title: "The Alchemist" },
+  { $set: { available_copies: 10 } }
+);
+
+// Retrieve updated "The Alchemist" record
+db.books.find({ title: "The Alchemist" });
